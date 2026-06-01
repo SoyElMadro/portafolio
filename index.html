@@ -153,6 +153,11 @@
   <body
     class="bg-background text-on-surface font-body-md text-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container"
   >
+    <!-- Preloader -->
+    <div id="preloader" aria-hidden="true">
+      <div class="preloader-spinner"></div>
+    </div>
+
     <!-- Header -->
     <header
       id="header"
@@ -170,6 +175,11 @@
           class="hidden md:flex gap-8 items-center"
           aria-label="Main navigation"
         >
+          <a
+            class="nav-link font-code-accent text-code-accent text-on-surface-variant hover:text-primary transition-colors duration-300 pb-1"
+            href="#about"
+            >About</a
+          >
           <a
             class="nav-link font-code-accent text-code-accent text-on-surface-variant hover:text-primary transition-colors duration-300 pb-1"
             href="#work"
@@ -221,14 +231,14 @@
     <!-- Mobile Menu -->
     <div
       id="mobile-menu"
-      class="fixed inset-0 z-40 md:hidden"
+      class="fixed inset-0 z-[60] md:hidden"
       aria-hidden="true"
       role="dialog"
       aria-label="Navigation menu"
     >
       <div class="absolute inset-0 bg-background/90 backdrop-blur-2xl"></div>
       <div
-        class="relative z-10 flex flex-col items-center justify-center h-full gap-8 px-gutter"
+        class="relative z-10 flex flex-col items-center justify-center h-full gap-8 px-gutter overflow-y-auto"
       >
         <button
           id="menu-close"
@@ -237,6 +247,11 @@
         >
           <span class="material-symbols-outlined text-3xl">close</span>
         </button>
+        <a
+          class="nav-link-mobile text-2xl font-display-xl-mobile text-on-surface-variant hover:text-primary transition-colors duration-300 no-underline"
+          href="#about"
+          >About</a
+        >
         <a
           class="nav-link-mobile text-2xl font-display-xl-mobile text-on-surface-variant hover:text-primary transition-colors duration-300 no-underline"
           href="#work"
@@ -273,27 +288,27 @@
       </div>
     </div>
 
-    <main>
+    <main aria-label="Main content">
       <!-- Hero -->
       <section
-        class="relative min-h-screen flex items-center justify-center pt-margin-desktop px-gutter bg-grid overflow-hidden"
+        class="relative min-h-screen flex items-center justify-center pt-20 px-gutter bg-grid overflow-hidden"
         id="hero"
         aria-label="Hero section"
       >
         <div
-          class="absolute inset-0 bg-gradient-to-b from-transparent via-background/80 to-background z-0 pointer-events-none"
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background z-0 pointer-events-none"
         ></div>
         <div
-          class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-secondary-container/10 rounded-full blur-[120px] pointer-events-none"
+          class="absolute top-0 -left-1/4 w-[300px] h-[300px] md:w-[500px] md:h-[500px] md:top-1/4 md:left-1/4 bg-secondary-container/10 rounded-full blur-[80px] md:blur-[120px] pointer-events-none"
         ></div>
         <div
-          class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-primary-container/5 rounded-full blur-[100px] pointer-events-none"
+          class="absolute bottom-0 -right-1/4 w-[250px] h-[250px] md:w-[400px] md:h-[400px] md:bottom-1/4 md:right-1/4 bg-primary-container/5 rounded-full blur-[60px] md:blur-[100px] pointer-events-none"
         ></div>
         <div
-          class="relative z-10 max-w-container-max mx-auto text-center flex flex-col items-center gap-stack-md"
+          class="relative z-10 max-w-container-max mx-auto text-center flex flex-col items-center gap-stack-sm md:gap-stack-md"
         >
           <p
-            class="font-code-accent text-code-accent text-secondary-container tracking-[0.2em] uppercase"
+            class="font-code-accent text-code-accent text-secondary-container tracking-[0.2em] uppercase text-xs md:text-code-accent"
             data-aos="fade-in"
           >
             Welcome to my digital space
@@ -302,28 +317,28 @@
             class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-primary text-glow"
             data-aos="fade-up"
           >
-            GONZALO MADROÑAL
+            GONZALO<br class="sm:hidden" /> MADROÑAL
           </h1>
           <p
-            class="font-code-accent text-code-accent text-on-surface-variant uppercase tracking-widest max-w-2xl"
+            class="font-code-accent text-code-accent text-on-surface-variant uppercase tracking-widest max-w-2xl text-xs md:text-code-accent"
             data-aos="fade-up"
             data-aos-delay="100"
           >
             Web Developer &amp; Creative Programmer
           </p>
           <div
-            class="flex flex-col sm:flex-row gap-4 mt-stack-sm"
+            class="flex flex-col sm:flex-row gap-4 mt-stack-sm w-full sm:w-auto"
             data-aos="fade-up"
             data-aos-delay="200"
           >
             <a
-              class="px-8 py-4 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-DEFAULT hover:shadow-[0_0_30px_theme('colors.secondary-container')] transition-all duration-300"
+              class="w-full sm:w-auto px-8 py-4 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-DEFAULT hover:shadow-[0_0_30px_theme('colors.secondary-container')] transition-all duration-300 text-center no-underline"
               href="#work"
             >
               Explore Work
             </a>
             <a
-              class="px-8 py-4 border border-secondary-container text-secondary-container font-label-sm text-label-sm rounded-DEFAULT hover:bg-secondary-container/10 transition-all duration-300"
+              class="w-full sm:w-auto px-8 py-4 border border-secondary-container text-secondary-container font-label-sm text-label-sm rounded-DEFAULT hover:bg-secondary-container/10 transition-all duration-300 text-center no-underline"
               href="#contact"
             >
               Get in Touch
@@ -334,13 +349,13 @@
 
       <!-- About -->
       <section
-        class="py-stack-lg px-gutter max-w-container-max mx-auto relative z-10"
+        class="py-stack-md md:py-stack-lg px-gutter max-w-container-max mx-auto relative z-10 overflow-x-hidden"
         id="about"
         aria-label="About me"
       >
-        <div class="grid md:grid-cols-2 gap-stack-lg items-center">
+        <div class="grid md:grid-cols-2 gap-stack-sm md:gap-stack-lg items-center">
           <div class="space-y-6" data-aos="fade-right">
-            <h2 class="font-headline-lg text-headline-lg text-primary">
+            <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
               System initialized.<br /><span class="text-on-surface-variant"
                 >Hello, World.</span
               >
@@ -357,12 +372,12 @@
               solutions that push the boundaries of modern web development.
             </p>
             <div
-              class="inline-flex items-center gap-2 px-4 py-2 bg-green-500/10 rounded-full border border-green-400/30"
+              class="inline-flex items-center gap-2 px-4 py-2 bg-green-500/10 rounded-full border border-green-400/30 whitespace-nowrap"
             >
               <span
-                class="w-2 h-2 rounded-full bg-green-400 animate-pulse"
+                class="w-2 h-2 rounded-full bg-green-400 animate-pulse flex-shrink-0"
               ></span>
-              <span class="font-code-accent text-code-accent text-green-400"
+              <span class="font-code-accent text-code-accent text-green-400 text-xs md:text-code-accent"
                 >STATUS: AVAILABLE FOR HIRE</span
               >
             </div>
@@ -432,17 +447,17 @@
 
       <!-- Skills -->
       <section
-        class="py-stack-lg px-gutter max-w-container-max mx-auto"
+        class="py-stack-md md:py-stack-lg px-gutter max-w-container-max mx-auto relative overflow-x-hidden"
         id="skills"
         aria-label="Technical skills"
       >
         <h2
-          class="font-headline-lg text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-md"
+          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-sm md:mb-stack-md"
           data-aos="fade-in"
         >
           Technical_Stack
         </h2>
-        <div class="grid md:grid-cols-3 gap-stack-md">
+        <div class="grid md:grid-cols-3 gap-stack-sm md:gap-stack-md">
           <div
             class="glass-card p-6 rounded-lg glow-hover transition-all duration-300"
             data-aos="fade-up"
@@ -587,17 +602,17 @@
 
       <!-- Services -->
       <section
-        class="py-stack-lg px-gutter max-w-container-max mx-auto"
+        class="py-stack-md md:py-stack-lg px-gutter max-w-container-max mx-auto relative overflow-x-hidden"
         id="services"
         aria-label="Services"
       >
         <h2
-          class="font-headline-lg text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-md"
+          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-sm md:mb-stack-md"
           data-aos="fade-in"
         >
           Services
         </h2>
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-stack-md">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-stack-sm md:gap-stack-md">
           <div
             class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 text-center"
             data-aos="fade-up"
@@ -698,19 +713,19 @@
 
       <!-- Experience / Timeline -->
       <section
-        class="py-stack-lg px-gutter max-w-container-max mx-auto"
+        class="py-stack-md md:py-stack-lg px-gutter max-w-container-max mx-auto relative overflow-x-hidden"
         id="experience"
         aria-label="Experience timeline"
       >
         <h2
-          class="font-headline-lg text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-md"
+          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-sm md:mb-stack-md"
           data-aos="fade-in"
         >
           Timeline
         </h2>
         <div class="relative">
-          <div class="timeline-line hidden md:block" aria-hidden="true"></div>
-          <div class="space-y-stack-md">
+          <div class="timeline-line" aria-hidden="true"></div>
+          <div class="space-y-6 md:space-y-stack-md">
             <div class="relative md:flex md:justify-end" data-aos="fade-right">
               <div class="hidden md:block w-1/2 pr-stack-md"></div>
               <div
@@ -718,23 +733,23 @@
                 aria-hidden="true"
               ></div>
               <div
-                class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 md:w-1/2 ml-10 md:ml-0"
+                class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 md:w-1/2 ml-7 md:ml-0"
               >
                 <div class="flex items-center gap-3 mb-3">
                   <span
                     class="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest"
-                    >2022</span
+                    >2025 — Present</span
                   >
                 </div>
                 <h3
                   class="font-label-sm text-label-sm uppercase text-primary tracking-widest mb-2"
                 >
-                  First Steps Into Web
+                  Creative Programmer
                 </h3>
                 <p class="text-on-surface-variant text-sm leading-relaxed">
-                  Began my programming journey. Learned HTML, CSS, and
-                  JavaScript fundamentals through self-study and university
-                  courses at UTN.
+                  Building advanced AI-powered tools, real-time analytics
+                  platforms, and immersive web experiences. Focused on
+                  futuristic UI and system architecture.
                 </p>
               </div>
             </div>
@@ -745,23 +760,23 @@
               data-aos-delay="100"
             >
               <div
-                class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 md:w-1/2 ml-10 md:ml-0"
+                class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 md:w-1/2 ml-7 md:ml-0"
               >
                 <div class="flex items-center gap-3 mb-3">
                   <span
                     class="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest"
-                    >2023</span
+                    >2024</span
                   >
                 </div>
                 <h3
                   class="font-label-sm text-label-sm uppercase text-primary tracking-widest mb-2"
                 >
-                  Freelance Development
+                  Full-Stack Expansion
                 </h3>
                 <p class="text-on-surface-variant text-sm leading-relaxed">
-                  Started freelancing and building real-world projects for
-                  clients. Expanded skills into React, Node.js, and modern
-                  tooling.
+                  Developed complex applications including SaaS platforms,
+                  dashboards, and business tools. Adopted TypeScript and Next.js
+                  for production-grade deployments.
                 </p>
               </div>
               <div
@@ -782,23 +797,23 @@
                 aria-hidden="true"
               ></div>
               <div
-                class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 md:w-1/2 ml-10 md:ml-0"
+                class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 md:w-1/2 ml-7 md:ml-0"
               >
                 <div class="flex items-center gap-3 mb-3">
                   <span
                     class="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest"
-                    >2024</span
+                    >2023</span
                   >
                 </div>
                 <h3
                   class="font-label-sm text-label-sm uppercase text-primary tracking-widest mb-2"
                 >
-                  Full-Stack Expansion
+                  Freelance Development
                 </h3>
                 <p class="text-on-surface-variant text-sm leading-relaxed">
-                  Developed complex applications including SaaS platforms,
-                  dashboards, and business tools. Adopted TypeScript and Next.js
-                  for production-grade deployments.
+                  Started freelancing and building real-world projects for
+                  clients. Expanded skills into React, Node.js, and modern
+                  tooling.
                 </p>
               </div>
             </div>
@@ -809,23 +824,23 @@
               data-aos-delay="300"
             >
               <div
-                class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 md:w-1/2 ml-10 md:ml-0"
+                class="glass-card p-6 rounded-lg glow-hover transition-all duration-300 md:w-1/2 ml-7 md:ml-0"
               >
                 <div class="flex items-center gap-3 mb-3">
                   <span
                     class="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest"
-                    >2025 — Present</span
+                    >2022</span
                   >
                 </div>
                 <h3
                   class="font-label-sm text-label-sm uppercase text-primary tracking-widest mb-2"
                 >
-                  Creative Programmer
+                  First Steps Into Web
                 </h3>
                 <p class="text-on-surface-variant text-sm leading-relaxed">
-                  Building advanced AI-powered tools, real-time analytics
-                  platforms, and immersive web experiences. Focused on
-                  futuristic UI and system architecture.
+                  Began my programming journey. Learned HTML, CSS, and
+                  JavaScript fundamentals through self-study and university
+                  courses at UTN.
                 </p>
               </div>
               <div
@@ -840,17 +855,17 @@
 
       <!-- Projects -->
       <section
-        class="py-stack-lg px-gutter max-w-container-max mx-auto"
+        class="py-stack-md md:py-stack-lg px-gutter max-w-container-max mx-auto relative overflow-x-hidden"
         id="work"
         aria-label="Featured projects"
       >
         <h2
-          class="font-headline-lg text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-md"
+          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-sm md:mb-stack-md"
           data-aos="fade-in"
         >
           Featured_Deployments
         </h2>
-        <div class="grid md:grid-cols-2 gap-stack-md">
+        <div class="grid md:grid-cols-2 gap-stack-sm md:gap-stack-md">
           <article
             class="glass-card rounded-xl overflow-hidden group"
             data-aos="fade-up"
@@ -876,7 +891,7 @@
                 </h3>
                 <a
                   href="https://github.com/SoyElMadro/calculadora-gastos"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant hover:border-secondary-container hover:shadow-[0_0_15px_theme('colors.secondary-container')] transition-all duration-300 group/btn"
                   aria-label="View source on GitHub"
                 >
@@ -902,7 +917,7 @@
               </div>
               <a
                 href="https://gastosjuntada.vercel.app/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 font-code-accent text-code-accent text-xs text-secondary-container hover:text-primary transition-colors duration-300"
               >
                 <span class="material-symbols-outlined text-sm">open_in_new</span>
@@ -921,12 +936,12 @@
               <div
                 class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10 opacity-60 pointer-events-none"
               ></div>
-              <img
-                id="workImg"
-                src="assets/images/fintrack.png"
-                alt="FinTrack"
-                class="w-full h-full object-cover z-0 project-image-zoom"
-              />
+                <img
+                  src="assets/images/fintrack.png"
+                  alt="FinTrack"
+                  loading="lazy"
+                  class="w-full h-full object-cover z-0 project-image-zoom"
+                />
             </div>
             <div class="p-6 relative z-20 -mt-6">
               <div class="flex items-start justify-between mb-3 pt-4">
@@ -937,7 +952,7 @@
                 </h3>
                 <a
                   href="https://github.com/SoyElMadro/fintrack"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant hover:border-secondary-container hover:shadow-[0_0_15px_theme('colors.secondary-container')] transition-all duration-300 group/btn"
                   aria-label="View source on GitHub"
                 >
@@ -963,7 +978,7 @@
               </div>
               <a
                 href="https://soyelmadro.github.io/fintrack/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 font-code-accent text-code-accent text-xs text-secondary-container hover:text-primary transition-colors duration-300"
               >
                 <span class="material-symbols-outlined text-sm">open_in_new</span>
@@ -982,12 +997,12 @@
               <div
                 class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10 opacity-60 pointer-events-none"
               ></div>
-              <img
-                id="workImg"
-                src="assets/images/codedoc-ai.png"
-                alt="CodeDoc AI"
-                class="w-full h-full object-cover z-0 project-image-zoom"
-              />
+                <img
+                  src="assets/images/codedoc-ai.png"
+                  alt="CodeDoc AI"
+                  loading="lazy"
+                  class="w-full h-full object-cover z-0 project-image-zoom"
+                />
             </div>
             <div class="p-6 relative z-20 -mt-6">
               <div class="flex items-start justify-between mb-3 pt-4">
@@ -998,7 +1013,7 @@
                 </h3>
                 <a
                   href="https://github.com/SoyElMadro/codedoc-ai"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant hover:border-secondary-container hover:shadow-[0_0_15px_theme('colors.secondary-container')] transition-all duration-300 group/btn"
                   aria-label="View source on GitHub"
                 >
@@ -1024,7 +1039,7 @@
               </div>
               <a
                 href="https://codedoc-ai.vercel.app/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 font-code-accent text-code-accent text-xs text-secondary-container hover:text-primary transition-colors duration-300"
               >
                 <span class="material-symbols-outlined text-sm">open_in_new</span>
@@ -1043,12 +1058,12 @@
               <div
                 class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10 opacity-60 pointer-events-none"
               ></div>
-              <img
-                id="workImg"
-                src="assets/images/watchnext.png"
-                alt="WatchNext"
-                class="w-full h-full object-cover z-0 project-image-zoom"
-              />
+                <img
+                  src="assets/images/watchnext.png"
+                  alt="WatchNext"
+                  loading="lazy"
+                  class="w-full h-full object-cover z-0 project-image-zoom"
+                />
             </div>
             <div class="p-6 relative z-20 -mt-6">
               <div class="flex items-start justify-between mb-3 pt-4">
@@ -1059,7 +1074,7 @@
                 </h3>
                 <a
                   href="https://github.com/SoyElMadro/watchnext"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant hover:border-secondary-container hover:shadow-[0_0_15px_theme('colors.secondary-container')] transition-all duration-300 group/btn"
                   aria-label="View source on GitHub"
                 >
@@ -1085,7 +1100,7 @@
               </div>
               <a
                 href="https://mdrwatchnext.netlify.app/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 font-code-accent text-code-accent text-xs text-secondary-container hover:text-primary transition-colors duration-300"
               >
                 <span class="material-symbols-outlined text-sm">open_in_new</span>
@@ -1104,12 +1119,12 @@
               <div
                 class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10 opacity-60 pointer-events-none"
               ></div>
-              <img
-                id="workImg"
-                src="assets/images/typing-game.png"
-                alt="Typing Game"
-                class="w-full h-full object-cover z-0 project-image-zoom"
-              />
+                <img
+                  src="assets/images/typing-game.png"
+                  alt="Typing Game"
+                  loading="lazy"
+                  class="w-full h-full object-cover z-0 project-image-zoom"
+                />
             </div>
             <div class="p-6 relative z-20 -mt-6">
               <div class="flex items-start justify-between mb-3 pt-4">
@@ -1120,7 +1135,7 @@
                 </h3>
                 <a
                   href="https://github.com/SoyElMadro/typing-game"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant hover:border-secondary-container hover:shadow-[0_0_15px_theme('colors.secondary-container')] transition-all duration-300 group/btn"
                   aria-label="View source on GitHub"
                 >
@@ -1146,7 +1161,7 @@
               </div>
               <a
                 href="https://65a429e9e7ac41aa2ac30bca--chimerical-quokka-ccd05e.netlify.app/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 font-code-accent text-code-accent text-xs text-secondary-container hover:text-primary transition-colors duration-300"
               >
                 <span class="material-symbols-outlined text-sm">open_in_new</span>
@@ -1165,12 +1180,12 @@
               <div
                 class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10 opacity-60 pointer-events-none"
               ></div>
-              <img
-                id="workImg"
-                src="assets/images/securegen.png"
-                alt="SecureGen"
-                class="w-full h-full object-cover z-0 project-image-zoom"
-              />
+                <img
+                  src="assets/images/securegen.png"
+                  alt="SecureGen"
+                  loading="lazy"
+                  class="w-full h-full object-cover z-0 project-image-zoom"
+                />
             </div>
             <div class="p-6 relative z-20 -mt-6">
               <div class="flex items-start justify-between mb-3 pt-4">
@@ -1181,7 +1196,7 @@
                 </h3>
                 <a
                   href="https://github.com/SoyElMadro/SecureGen"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant hover:border-secondary-container hover:shadow-[0_0_15px_theme('colors.secondary-container')] transition-all duration-300 group/btn"
                   aria-label="View source on GitHub"
                 >
@@ -1207,7 +1222,7 @@
               </div>
               <a
                 href="https://darling-sawine-61aa4f.netlify.app/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 font-code-accent text-code-accent text-xs text-secondary-container hover:text-primary transition-colors duration-300"
               >
                 <span class="material-symbols-outlined text-sm">open_in_new</span>
@@ -1220,17 +1235,17 @@
 
       <!-- Contact -->
       <section
-        class="py-stack-lg px-gutter max-w-container-max mx-auto"
+        class="py-stack-md md:py-stack-lg px-gutter max-w-container-max mx-auto relative overflow-x-hidden"
         id="contact"
         aria-label="Contact"
       >
         <h2
-          class="font-headline-lg text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-md"
+          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary border-b border-outline-variant pb-4 mb-stack-sm md:mb-stack-md"
           data-aos="fade-in"
         >
           Contact
         </h2>
-        <div class="grid md:grid-cols-2 gap-stack-lg">
+        <div class="grid md:grid-cols-2 gap-stack-sm md:gap-stack-lg">
           <div data-aos="fade-right">
             <p class="text-on-surface-variant mb-6 text-lg leading-relaxed">
               Have a project in mind? Let's build something extraordinary.
@@ -1273,7 +1288,7 @@
                   >
                     Email
                   </p>
-                  <p class="text-on-surface-variant text-sm">
+                  <p class="text-on-surface-variant text-sm break-all">
                     madronalgonzalo06@gmail.com
                   </p>
                 </div>
@@ -1282,7 +1297,7 @@
             <div class="flex gap-4">
               <a
                 href="https://github.com/SoyElMadro"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:shadow-[0_0_15px_theme('colors.secondary-container')] transition-all duration-300 group"
                 aria-label="GitHub"
               >
@@ -1293,7 +1308,7 @@
               </a>
               <a
                 href="https://www.linkedin.com/in/madro/"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:shadow-[0_0_15px_theme('colors.secondary-container')] transition-all duration-300 group"
                 aria-label="LinkedIn"
               >
@@ -1385,7 +1400,7 @@
         class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-4"
       >
         <div class="font-code-accent text-primary text-xs md:text-sm">
-          &copy; 2026 GONZALO MADROÑAL &mdash; ALL RIGHTS RESERVED
+          &copy; <span id="current-year">2026</span> GONZALO MADROÑAL &mdash; ALL RIGHTS RESERVED
         </div>
         <div
           class="flex gap-6 font-label-sm text-label-sm uppercase tracking-widest"
@@ -1393,20 +1408,29 @@
           <a
             class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             href="https://github.com/SoyElMadro"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             aria-label="GitHub"
             >GitHub</a
           >
           <a
             class="text-on-surface-variant hover:text-primary transition-colors duration-300"
             href="https://www.linkedin.com/in/madro/"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             aria-label="LinkedIn"
             >LinkedIn</a
           >
         </div>
       </div>
     </footer>
+
+    <!-- Back to Top -->
+    <button
+      id="back-to-top"
+      class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass-card flex items-center justify-center opacity-0 translate-y-2 pointer-events-none transition-all duration-300 hover:shadow-[0_0_15px_theme('colors.secondary-container')]"
+      aria-label="Back to top"
+    >
+      <span class="material-symbols-outlined text-primary">arrow_upward</span>
+    </button>
 
     <script src="js/main.js" defer></script>
   </body>

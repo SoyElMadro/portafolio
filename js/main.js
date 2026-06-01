@@ -3,6 +3,13 @@
  * Contains all interactivity, animations, and UI logic.
  * ========================================================================== */
 
+// === Preloader ==============================================================
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+  preloader.classList.add("hidden");
+  setTimeout(() => preloader.remove(), 600);
+});
+
 // === Mobile Menu Toggle ====================================================
 const menuToggle = document.getElementById("menu-toggle");
 const menuClose = document.getElementById("menu-close");
@@ -98,9 +105,34 @@ const navObserver = new IntersectionObserver(
 
 sections.forEach((section) => navObserver.observe(section));
 
+// === Back to Top Button =====================================================
+const backToTopBtn = document.getElementById("back-to-top");
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (window.pageYOffset > 500) {
+      backToTopBtn.classList.add("opacity-100", "translate-y-0", "pointer-events-auto");
+      backToTopBtn.classList.remove("opacity-0", "translate-y-2", "pointer-events-none");
+    } else {
+      backToTopBtn.classList.remove("opacity-100", "translate-y-0", "pointer-events-auto");
+      backToTopBtn.classList.add("opacity-0", "translate-y-2", "pointer-events-none");
+    }
+  },
+  { passive: true },
+);
+
+backToTopBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// === Current Year ===========================================================
+const yearEl = document.getElementById("current-year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
 // === Header Solid Background on Scroll =====================================
 const header = document.getElementById("header");
-let lastScroll = 0;
 
 window.addEventListener(
   "scroll",
@@ -111,7 +143,6 @@ window.addEventListener(
     } else {
       header.classList.remove("header-solid");
     }
-    lastScroll = currentScroll;
   },
   { passive: true },
 );
@@ -148,7 +179,7 @@ if (contactForm) {
     if (messageInput.value.trim()) clearError(messageInput);
   });
 
-  contactForm.addEventListener("submit", function (e) {
+  contactForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     let valid = true;
 
@@ -165,21 +196,37 @@ if (contactForm) {
       valid = false;
     }
 
-    if (valid) {
-      const btn = this.querySelector('button[type="submit"]');
-      const originalText = btn.innerHTML;
-      btn.innerHTML = "<span>Sending...</span>";
-      btn.disabled = true;
+    if (!valid) return;
 
-      setTimeout(() => {
+    const btn = this.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = "<span>Sending...</span>";
+    btn.disabled = true;
+
+    try {
+      const formData = new FormData(this);
+      const response = await fetch(this.action, {
+        method: this.method,
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+
+      if (response.ok) {
         btn.innerHTML =
           '<span>Message Sent!</span> <span class="material-symbols-outlined text-lg">check</span>';
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-          contactForm.reset();
-        }, 2500);
-      }, 1500);
+        this.reset();
+      } else {
+        btn.innerHTML =
+          '<span>Error, try again</span> <span class="material-symbols-outlined text-lg">error</span>';
+      }
+    } catch {
+      btn.innerHTML =
+        '<span>Error, try again</span> <span class="material-symbols-outlined text-lg">error</span>';
     }
+
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }, 3000);
   });
 }
