@@ -1,0 +1,30 @@
+#contacto {
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-start;
+  color: var(--sobre);
+  padding-top: max(90px, 16svh);
+}
+#contacto > div {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+  pointer-events: auto;
+}
+#contacto h2 {
+  font-size: clamp(50px, 6.4vw, 96px);
+}
+#contacto p {
+  max-width: 52ch;
+  font-weight: 500;
+}
+#contacto .boton {
+  background: #fff;
+  color: var(--tinta);
+  min-height: 52px;
+  font-size: 17px;
+  padding: 12px 22px;
+}
+#contacto .boton:hover {
+  background: var(--acento);
+}

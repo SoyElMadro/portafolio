@@ -1,0 +1,36 @@
+main {
+  position: relative;
+  pointer-events: none;
+}
+main > section {
+  position: relative;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+#inicio {
+  height: 150svh;
+}
+#inicio > div {
+  position: sticky;
+  top: 0;
+  padding-top: clamp(74px, 12svh, 120px);
+  color: var(--sobre);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px 48px;
+  align-items: end;
+}
+h1 {
+  font-size: clamp(52px, 7.6vw, 118px);
+}
+#inicio p {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.4;
+  font-weight: 500;
+  max-width: 34ch;
+  padding-bottom: 0.5em;
+}
+@media (max-width: 760px) {
+  #inicio > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

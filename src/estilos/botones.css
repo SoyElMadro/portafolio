@@ -1,0 +1,87 @@
+.ver {
+  position: fixed;
+  z-index: 6;
+  right: clamp(16px, 4vw, 48px);
+  top: 14px;
+  display: flex;
+  gap: 8px;
+}
+.ver button {
+  background: #fff;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+}
+.ver button[aria-pressed='true'] {
+  background: var(--acento);
+  color: var(--tinta);
+}
+.eligiendo:not(.simple) {
+  overflow: hidden;
+}
+.arriba,
+main,
+.ver {
+  transition: opacity 0.4s;
+}
+.eligiendo .arriba,
+.eligiendo main,
+.eligiendo .ver {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+@keyframes sube {
+  from {
+    transform: translateY(108%);
+  }
+}
+#inicio h1 span {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+#inicio h1 i {
+  display: block;
+  font-style: normal;
+}
+.recien #inicio h1 i {
+  animation: sube 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.recien #inicio h1 span:nth-child(2) i {
+  animation-delay: 0.09s;
+}
+.recien #inicio h1 span:nth-child(3) i {
+  animation-delay: 0.18s;
+}
+.ver output {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--tinta);
+  font-size: 14px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ver output:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  .ver {
+    top: 60px;
+  }
+  .ver button {
+    min-height: 44px;
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .ver output {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  body:not(.enzona) .ver {
+    display: none;
+  }
+}

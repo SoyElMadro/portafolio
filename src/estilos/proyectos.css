@@ -1,0 +1,124 @@
+.proyecto {
+  height: 210svh;
+}
+.hoja {
+  position: sticky;
+  top: max(76px, calc(50svh - 270px));
+  width: min(410px, 100%);
+  background: var(--papel);
+  padding: 26px 26px 24px;
+  border-radius: 6px;
+  pointer-events: auto;
+  display: grid;
+  gap: 14px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.5);
+}
+h2 {
+  font-size: clamp(34px, 3.6vw, 46px);
+}
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nota {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--gris);
+}
+pre {
+  margin: 0;
+  font:
+    400 13px/1.6 'JetBrains Mono',
+    ui-monospace,
+    monospace;
+  background: var(--tinta);
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+pre span {
+  color: rgba(255, 255, 255, 0.68);
+}
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.cifras dt {
+  font-size: 14px;
+  color: var(--gris);
+}
+.cifras dd {
+  margin: 0;
+  font:
+    900 40px/0.9 'Darker Grotesque',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#r-mal {
+  color: var(--mal);
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+}
+.pant {
+  display: none;
+}
+@media (max-width: 760px) {
+  .proyecto {
+    height: 230svh;
+  }
+  .hoja {
+    top: 43svh;
+    padding: 18px 18px 16px;
+    gap: 11px;
+    font-size: 15px;
+    line-height: 1.42;
+  }
+  .hoja h2 {
+    font-size: 31px;
+  }
+  .cifras dd {
+    font-size: 32px;
+  }
+  .nota {
+    font-size: 13px;
+  }
+  pre {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  button,
+  .boton {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+}
+/* Sin WebGL: las mismas demos, planas */
+.plano #mundo,
+.plano .ver {
+  display: none;
+}
+.plano main > section {
+  height: auto;
+  padding-block: 48px;
+}
+.plano #inicio > div,
+.plano .hoja {
+  position: static;
+}
+.plano .hoja {
+  width: min(760px, 100%);
+}
+.plano .pant {
+  display: block;
+}
+.plano .pant canvas {
+  width: 100%;
+  height: auto;
+  max-height: 70svh;
+  object-fit: contain;
+  display: block;
+}
